@@ -1,0 +1,32 @@
+#  SQL Data Cleaning Project
+
+This project focuses on cleaning and transforming raw housing data using SQL. Tasks include date formatting, handling null values, splitting address fields, standardizing inconsistent data, and removing duplicates.
+
+---
+
+## 📁 Dataset
+
+The dataset used is a real estate data file named **Nashville Housing**.
+
+---
+
+## Tools Used
+
+- SQL Server (or any RDBMS)
+- T-SQL
+
+---
+
+## SQL Cleaning Steps
+
+ - Date conversion Done BY CONVERT(date,column_name)
+
+ - Populating null values Done BY Joinning table to itself and query using ISNULL(a.address,b,address)
+
+ - Splitting of address done by SUBSTRING(address,1,CHARINDEX(',')-1) and also by PARSENAME(REPLACE(address,',','.')),1)
+
+ - Conversion of similar values done by using CASE query like WHEN address='y' then 'YES' and 'n' then 'NO'
+
+ - REMOVE duplicates done by using ROW_NUMBER() with over partion by on unique values and then remove row number greater then 1
+
+ 
